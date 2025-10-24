@@ -4216,6 +4216,14 @@ var coerce = {
 var NEVER = INVALID;
 
 // src/worker.ts
+function urlSearchParamsToObject(params) {
+  const obj = {};
+  params.forEach((value, key) => {
+    obj[key] = value;
+  });
+  return obj;
+}
+__name(urlSearchParamsToObject, "urlSearchParamsToObject");
 async function getUserToken(userId, env) {
   try {
     const tokenData = await env.AIRTRADE_KV.get(`token:${userId}`);
@@ -4427,7 +4435,7 @@ var worker_default = {
     const { userId } = authResult;
     try {
       if (request.method === "GET" && url.pathname === "/portfolio/summary") {
-        const query = portfolioSummarySchema.parse(Object.fromEntries(Array.from(url.searchParams.entries())));
+        const query = portfolioSummarySchema.parse(urlSearchParamsToObject(url.searchParams));
         const data = await getPortfolioSummary(userId, query.account_id, env);
         return new Response(JSON.stringify(data), {
           status: 200,
@@ -4452,7 +4460,7 @@ var worker_default = {
         });
       }
       if (request.method === "GET" && url.pathname === "/risk/tolerance") {
-        const query = riskToleranceSchema.parse(Object.fromEntries(Array.from(url.searchParams.entries())));
+        const query = riskToleranceSchema.parse(urlSearchParamsToObject(url.searchParams));
         const data = await checkRiskTolerance(userId, query.account_id, env);
         return new Response(JSON.stringify(data), {
           status: 200,
@@ -4460,7 +4468,7 @@ var worker_default = {
         });
       }
       if (request.method === "GET" && url.pathname === "/portfolio/balance") {
-        const query = portfolioBalanceSchema.parse(Object.fromEntries(Array.from(url.searchParams.entries())));
+        const query = portfolioBalanceSchema.parse(urlSearchParamsToObject(url.searchParams));
         const data = await getPortfolioBalance(userId, query.account_id, env);
         return new Response(JSON.stringify(data), {
           status: 200,

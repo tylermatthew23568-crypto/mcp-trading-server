@@ -13,6 +13,15 @@ interface TokenData {
     expires_at: string; // ISO string for KV storage
 }
 
+// Helper function to convert URLSearchParams to a plain object
+function urlSearchParamsToObject(params: URLSearchParams): Record<string, string> {
+    const obj: Record<string, string> = {};
+    params.forEach((value, key) => {
+        obj[key] = value;
+    });
+    return obj;
+}
+
 // KV-based token storage functions
 async function getUserToken(userId: string, env: Env): Promise<TokenData | null> {
     try {
@@ -295,7 +304,7 @@ export default {
         try {
             // Route matching
             if (request.method === 'GET' && url.pathname === '/portfolio/summary') {
-                const query = portfolioSummarySchema.parse(Object.fromEntries(Array.from(url.searchParams.entries())));
+                const query = portfolioSummarySchema.parse(urlSearchParamsToObject(url.searchParams));
                 const data = await getPortfolioSummary(userId, query.account_id, env);
                 return new Response(JSON.stringify(data), {
                     status: 200,
@@ -323,7 +332,7 @@ export default {
             }
 
             if (request.method === 'GET' && url.pathname === '/risk/tolerance') {
-                const query = riskToleranceSchema.parse(Object.fromEntries(Array.from(url.searchParams.entries())));
+                const query = riskToleranceSchema.parse(urlSearchParamsToObject(url.searchParams));
                 const data = await checkRiskTolerance(userId, query.account_id, env);
                 return new Response(JSON.stringify(data), {
                     status: 200,
@@ -332,7 +341,7 @@ export default {
             }
 
             if (request.method === 'GET' && url.pathname === '/portfolio/balance') {
-                const query = portfolioBalanceSchema.parse(Object.fromEntries(Array.from(url.searchParams.entries())));
+                const query = portfolioBalanceSchema.parse(urlSearchParamsToObject(url.searchParams));
                 const data = await getPortfolioBalance(userId, query.account_id, env);
                 return new Response(JSON.stringify(data), {
                     status: 200,
