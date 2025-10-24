@@ -1,0 +1,13 @@
+name = "airtrade-worker"
+main = "src/worker.ts"
+compatibility_date = "2024-01-01"
+
+[vars]
+AIRTRADE_CLIENT_ID = "3QGUL5ciZPw8isht6d8"
+AIRTRADE_CLIENT_SECRET = "doggy234"
+AIRTRADE_ACCESS_TOKEN = "o999875.ingest.sentry.io"
+
+[[kv_namespaces]]
+binding = "AIRTRADE_KV"
+id = "6e561558c2e847c6b9652fdc7194ddca"
+preview_id = "airtrade_kv_namespace_preview"

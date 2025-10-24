@@ -1,0 +1,15 @@
+{
+    "mcpServers": {
+        "airtrade-server": {
+            "command": "node",
+            "args": [
+                "c:/mcp-trading-server/airtrade-server/build/index.js"
+            ],
+            "env": {
+                "AIRTRADE_CLIENT_ID": "l3QGUL5ciZPw8isht6d8",
+                "AIRTRADE_CLIENT_SECRET": "doggy234",
+                "AIRTRADE_ACCESS_TOKEN": "o999875.ingest.sentry.io"
+            }
+        }
+    }
+}
